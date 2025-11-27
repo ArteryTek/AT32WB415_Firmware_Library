@@ -3,7 +3,8 @@
   * @file     main.c
   * @brief    main program
   **************************************************************************
-  *                       Copyright notice & Disclaimer
+  *
+  * Copyright (c) 2025, Artery Technology, All rights reserved.
   *
   * The software Board Support Package (BSP) that is made available to
   * download from Artery official website is the copyrighted work of Artery.
@@ -46,10 +47,6 @@ uint8_t spi2_rx_buffer[BUFFER_SIZE];
 uint32_t tx_index = 0, rx_index = 0;
 volatile error_status transfer_status = ERROR;
 
-static void gpio_config(void);
-static void spi_config(void);
-error_status buffer_compare(uint8_t* pbuffer1, uint8_t* pbuffer2, uint16_t buffer_length);
-
 /**
   * @brief  buffer compare function.
   * @param  pbuffer1, pbuffer2: buffers to be compared.
@@ -81,9 +78,11 @@ static void spi_config(void)
   crm_periph_clock_enable(CRM_SPI2_PERIPH_CLOCK, TRUE);
   spi_default_para_init(&spi_init_struct);
 #if defined MASTER
+  /* dual line unidirectional full-duplex mode */
   spi_init_struct.transmission_mode = SPI_TRANSMIT_FULL_DUPLEX;
   spi_init_struct.master_slave_mode =SPI_MODE_MASTER;
 #elif defined SLAVE
+  /* dual line unidirectional simplex receive-only mode */
   spi_init_struct.transmission_mode = SPI_TRANSMIT_SIMPLEX_RX;
   spi_init_struct.master_slave_mode =SPI_MODE_SLAVE;
 #endif
@@ -94,14 +93,6 @@ static void spi_config(void)
   spi_init_struct.clock_phase = SPI_CLOCK_PHASE_1EDGE;
   spi_init_struct.cs_mode_selection = SPI_CS_SOFTWARE_MODE;
   spi_init(SPI2, &spi_init_struct);
-
-#if defined MASTER
-  spi_enable(SPI2, TRUE);
-  gpio_bits_reset(GPIOA, GPIO_PINS_5);
-#elif defined SLAVE
-  while(gpio_input_data_bit_read(GPIOA, GPIO_PINS_5) != RESET);
-  spi_enable(SPI2, TRUE);
-#endif
 }
 
 /**
@@ -114,32 +105,40 @@ static void gpio_config(void)
   gpio_init_type gpio_initstructure;
   crm_periph_clock_enable(CRM_GPIOB_PERIPH_CLOCK, TRUE);
 
+  /* spi sck pin */
   gpio_default_para_init(&gpio_initstructure);
-  gpio_initstructure.gpio_out_type       = GPIO_OUTPUT_PUSH_PULL;
-  gpio_initstructure.gpio_pull           = GPIO_PULL_UP;
-  gpio_initstructure.gpio_mode           = GPIO_MODE_MUX;
+  gpio_initstructure.gpio_out_type = GPIO_OUTPUT_PUSH_PULL;
+  gpio_initstructure.gpio_pull = GPIO_PULL_UP;
+  gpio_initstructure.gpio_mode = GPIO_MODE_MUX;
   gpio_initstructure.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;
-  gpio_initstructure.gpio_pins           = GPIO_PINS_13;
+  gpio_initstructure.gpio_pins = GPIO_PINS_13;
   gpio_init(GPIOB, &gpio_initstructure);
 
-  gpio_initstructure.gpio_out_type       = GPIO_OUTPUT_PUSH_PULL;
-  gpio_initstructure.gpio_pull           = GPIO_PULL_DOWN;
-  gpio_initstructure.gpio_mode           = GPIO_MODE_MUX;
+  /* spi mosi pin */
+  gpio_initstructure.gpio_out_type = GPIO_OUTPUT_PUSH_PULL;
+  gpio_initstructure.gpio_pull = GPIO_PULL_DOWN;
+  gpio_initstructure.gpio_mode = GPIO_MODE_MUX;
   gpio_initstructure.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;
-  gpio_initstructure.gpio_pins           = GPIO_PINS_15;
+  gpio_initstructure.gpio_pins = GPIO_PINS_15;
   gpio_init(GPIOB, &gpio_initstructure);
 
-  gpio_bits_set(GPIOA, GPIO_PINS_5);
-  gpio_initstructure.gpio_out_type       = GPIO_OUTPUT_PUSH_PULL;
-  gpio_initstructure.gpio_pull           = GPIO_PULL_UP;
+  /* spi synchronous pin */
+  gpio_initstructure.gpio_out_type = GPIO_OUTPUT_PUSH_PULL;
+  gpio_initstructure.gpio_pull = GPIO_PULL_UP;
 #if defined MASTER
-  gpio_initstructure.gpio_mode           = GPIO_MODE_OUTPUT;
+  /* master output level signal gating slave */
+  gpio_initstructure.gpio_mode = GPIO_MODE_OUTPUT;
 #elif defined SLAVE
-  gpio_initstructure.gpio_mode           = GPIO_MODE_INPUT;
+  /* slave monitor level signal to enable communication */
+  gpio_initstructure.gpio_mode = GPIO_MODE_INPUT;
 #endif
   gpio_initstructure.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;
-  gpio_initstructure.gpio_pins           = GPIO_PINS_5;
+  gpio_initstructure.gpio_pins = GPIO_PINS_5;
   gpio_init(GPIOA, &gpio_initstructure);
+  
+#if defined MASTER
+  gpio_bits_set(GPIOA, GPIO_PINS_5);
+#endif
 }
 
 /**
@@ -151,24 +150,53 @@ int main(void)
 {
   system_clock_config();
   at32_board_init();
+  at32_led_on(LED4);
   gpio_config();
   spi_config();
+  
+#if defined MASTER
+  while(at32_button_press() == NO_BUTTON);
+  
+  /* start communication: master output low level signal gating slave */
+  gpio_bits_reset(GPIOA, GPIO_PINS_5);
+  spi_enable(SPI2, TRUE);
+  delay_us(1);
+#elif defined SLAVE
+  /* start communication: slave monitor low level signal start communication */
+  while(gpio_input_data_bit_read(GPIOA, GPIO_PINS_5) != RESET);
+  spi_enable(SPI2, TRUE);
+#endif
 
   /* transfer procedure:the "BUFFER_SIZE" data transfer */
 #if defined MASTER
   while(tx_index < BUFFER_SIZE)
   {
+    /* transmit data fill */
     while(spi_i2s_flag_get(SPI2, SPI_I2S_TDBE_FLAG) == RESET);
     spi_i2s_data_transmit(SPI2, spi2_tx_buffer[tx_index++]);
   }
 #elif defined SLAVE
   while(rx_index < BUFFER_SIZE)
   {
+    /* receive data get */
     while(spi_i2s_flag_get(SPI2, SPI_I2S_RDBF_FLAG) == RESET);
     spi2_rx_buffer[rx_index++] = spi_i2s_data_receive(SPI2);
   }
+#endif
 
-
+  /* wait spi idle when communication end */
+  while(spi_i2s_flag_get(SPI2, SPI_I2S_BF_FLAG) != RESET);
+  
+#if defined MASTER
+  /* end communication: master output high level signal release slave */
+  gpio_bits_set(GPIOA, GPIO_PINS_5);
+  spi_enable(SPI2, FALSE);
+  at32_led_on(LED2);
+#elif defined SLAVE
+  /* end communication: slave monitor high level signal close communication */
+  while(gpio_input_data_bit_read(GPIOA, GPIO_PINS_5) == RESET);
+  spi_enable(SPI2, FALSE);
+  
   /* test result:the data check */
   transfer_status = buffer_compare(spi2_rx_buffer, spi2_tx_buffer, BUFFER_SIZE);
 
@@ -179,7 +207,7 @@ int main(void)
   }
   else
   {
-    at32_led_off(LED2);
+    at32_led_on(LED3);
   }
 #endif
   while(1)

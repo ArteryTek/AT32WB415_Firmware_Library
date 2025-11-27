@@ -3,7 +3,8 @@
   * @file     usbh_cdc_class.h
   * @brief    usb host cdc class header file
   **************************************************************************
-  *                       Copyright notice & Disclaimer
+  *
+  * Copyright (c) 2025, Artery Technology, All rights reserved.
   *
   * The software Board Support Package (BSP) that is made available to
   * download from Artery official website is the copyrighted work of Artery.
@@ -32,7 +33,7 @@ extern "C" {
 #include "usbh_core.h"
 #include "usb_conf.h"
 
-/** @addtogroup AT32F415_middlewares_usbh_class
+/** @addtogroup AT32WB415_middlewares_usbh_class
   * @{
   */
 
