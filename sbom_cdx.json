@@ -1,0 +1,399 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:4a8acd62-1b13-49f0-9858-61cea04104f7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-02T00:55:37.207371Z",
+    "tools": [
+      {
+        "vendor": "nexB",
+        "name": "ScanCode Toolkit",
+        "version": "32.5.0"
+      }
+    ],
+    "authors": [
+      {
+        "name": "Artery Technology Co., Ltd."
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "f3b201e5-f451-53b5-b677-6db956c363a3",
+      "supplier": {
+        "name": "ArteryTek"
+      },
+      "name": "AT32WB415_Firmware_Library",
+      "version": "2.1.4",
+      "description": "AT32WB415 official firmware library",
+      "properties": [
+        {
+          "name": "sbom:generator",
+          "value": "sbom-engine"
+        },
+        {
+          "name": "sbom:source",
+          "value": "scancode"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "aec44d78-dd7f-5451-9446-75e04648dff4",
+      "name": "CMSIS-Core",
+      "version": "5.9.0",
+      "supplier": {
+        "name": "ARM"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "94116f1b-687f-5bc7-b457-e843ee4901bd",
+      "name": "CMSIS-DSP",
+      "version": "1.10.0",
+      "supplier": {
+        "name": "ARM"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "3b22168f-24f2-59f8-ab08-19bdefa1632f",
+      "name": "AT32 CMSIS Device",
+      "version": "2.1.4",
+      "supplier": {
+        "name": "ArteryTek"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "997efa61-e623-50c6-87cc-921c446c5011",
+      "name": "AT32 Peripheral Drivers",
+      "version": "2.1.4",
+      "supplier": {
+        "name": "ArteryTek"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "f8446fdd-8b5d-5bba-935a-6a88ff7ec1f0",
+      "name": "USB Device Classes",
+      "version": "2.1.4",
+      "supplier": {
+        "name": "ArteryTek"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ba43b8a8-ccb3-5cf7-9f3a-b1de2f44c339",
+      "name": "USB Host Core",
+      "version": "2.1.4",
+      "supplier": {
+        "name": "ArteryTek"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "10c49f02-6648-5a94-a39a-8a7018716659",
+      "name": "USB Host Classes",
+      "version": "2.1.4",
+      "supplier": {
+        "name": "ArteryTek"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "47604aac-326a-5dbb-909d-60cf84bcbfad",
+      "name": "FatFS",
+      "version": "R0.12c",
+      "supplier": {
+        "name": "ChaN"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "LicenseRef-scancode-fatfs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "115f0e15-2b75-511e-9706-d5560c769835",
+      "name": "FreeRTOS",
+      "version": "10.5.1",
+      "supplier": {
+        "name": "Amazon Web Services"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "GPL-2.0-or-later WITH freertos-exception-2.0"
+        },
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "MIT"
+        },
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "MIT AND GPL-2.0-or-later WITH freertos-exception-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ca293385-0642-54b4-abce-26a46bf5fd78",
+      "name": "I2C application library",
+      "version": "2.1.4",
+      "supplier": {
+        "name": "ArteryTek"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "cf004736-d827-5405-a0f8-f2fc4857ff87",
+      "name": "AT32 Board Support",
+      "version": "2.1.4",
+      "supplier": {
+        "name": "ArteryTek"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "c647b5d0-2532-591d-a350-879f79fc3ef3",
+      "name": "AT32 Utilities",
+      "version": "2.1.4",
+      "supplier": {
+        "name": "ArteryTek"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "(GPL-2.0-or-later WITH freertos-exception-2.0 AND GPL-2.0-only WITH freertos-exception-2.0) AND GPL-2.0-or-later WITH freertos-exception-2.0"
+        },
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "GPL-2.0-only WITH freertos-exception-2.0"
+        },
+        {
+          "name": "scancode:detected-license-expression",
+          "value": "GPL-2.0-or-later WITH freertos-exception-2.0"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "f3b201e5-f451-53b5-b677-6db956c363a3",
+      "dependsOn": [
+        "cf004736-d827-5405-a0f8-f2fc4857ff87"
+      ]
+    },
+    {
+      "ref": "3b22168f-24f2-59f8-ab08-19bdefa1632f",
+      "dependsOn": [
+        "aec44d78-dd7f-5451-9446-75e04648dff4"
+      ]
+    },
+    {
+      "ref": "997efa61-e623-50c6-87cc-921c446c5011",
+      "dependsOn": [
+        "3b22168f-24f2-59f8-ab08-19bdefa1632f"
+      ]
+    },
+    {
+      "ref": "ba43b8a8-ccb3-5cf7-9f3a-b1de2f44c339",
+      "dependsOn": [
+        "997efa61-e623-50c6-87cc-921c446c5011"
+      ]
+    },
+    {
+      "ref": "10c49f02-6648-5a94-a39a-8a7018716659",
+      "dependsOn": [
+        "ba43b8a8-ccb3-5cf7-9f3a-b1de2f44c339"
+      ]
+    },
+    {
+      "ref": "ca293385-0642-54b4-abce-26a46bf5fd78",
+      "dependsOn": [
+        "997efa61-e623-50c6-87cc-921c446c5011"
+      ]
+    },
+    {
+      "ref": "cf004736-d827-5405-a0f8-f2fc4857ff87",
+      "dependsOn": [
+        "10c49f02-6648-5a94-a39a-8a7018716659",
+        "115f0e15-2b75-511e-9706-d5560c769835",
+        "47604aac-326a-5dbb-909d-60cf84bcbfad",
+        "94116f1b-687f-5bc7-b457-e843ee4901bd",
+        "997efa61-e623-50c6-87cc-921c446c5011",
+        "ba43b8a8-ccb3-5cf7-9f3a-b1de2f44c339",
+        "ca293385-0642-54b4-abce-26a46bf5fd78",
+        "f8446fdd-8b5d-5bba-935a-6a88ff7ec1f0"
+      ]
+    },
+    {
+      "ref": "c647b5d0-2532-591d-a350-879f79fc3ef3",
+      "dependsOn": [
+        "cf004736-d827-5405-a0f8-f2fc4857ff87"
+      ]
+    }
+  ]
+}
